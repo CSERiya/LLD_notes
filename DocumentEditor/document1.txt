@@ -1,0 +1,4 @@
+Hello world!
+This is a real-world document editor app.
+	You can add, edit and delete your text, images here and save them for lifetime.
+[Image: image.png]

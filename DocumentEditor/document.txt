@@ -1,0 +1,3 @@
+[Image: picture.jpg]
+Hello world!
+This is a document editor! How can I help you...
