@@ -60,6 +60,7 @@ public abstract class Order {
         for (MenuItem it : items) {
             total += it.getPrice();
         }
+        System.out.println("check");
     }
 
     public List<MenuItem> getItems() {
