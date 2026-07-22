@@ -13,6 +13,10 @@ public class User {
         this.cart = new Cart();
     }
 
+    public int getUserId() {
+        return userId;
+    }
+
     public String getName() {
         return name;
     }

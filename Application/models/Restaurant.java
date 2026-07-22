@@ -16,6 +16,10 @@ public class Restaurant {
         this.location = location;
     }
 
+    public int getRestaurantId() {
+        return restaurantId;
+    }
+
     public void setRestaurantName(String n) {
         name = n;
     }
