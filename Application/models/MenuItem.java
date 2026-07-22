@@ -11,23 +11,23 @@ public class MenuItem {
         this.price = price;
     }
 
-    public void setCode(String c){    
+    public void setCode(String c) {
         code = c;
     }
-    
-    public String getCode(){
+
+    public String getCode() {
         return code;
     }
 
-    public void setName(String n){   
+    public void setName(String n) {
         name = n;
     }
-    
-    public String getName(){
+
+    public String getName() {
         return name;
     }
 
-    public void setPrice(double p){
+    public void setPrice(double p) {
         price = p;
     }
 

@@ -22,7 +22,7 @@ public class Cart {
     public double getTotal() {
         double sum = 0;
         for (MenuItem it : items) {
-            sum += it.getPrice;
+            sum += it.getPrice();
         }
         return sum;
     }
