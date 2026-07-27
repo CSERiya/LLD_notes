@@ -44,7 +44,7 @@ public class Cart {
         return restaurant;
     }
 
-    public List<MenuItem> setItems() {
+    public List<MenuItem> getItems() {
         return items;
     }
 }

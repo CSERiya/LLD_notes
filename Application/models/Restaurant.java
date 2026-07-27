@@ -1,6 +1,5 @@
 package Application.models;
 
-import java.awt.MenuItem;
 import java.util.*;
 
 public class Restaurant {
@@ -10,7 +9,7 @@ public class Restaurant {
     private String location;
     private List<MenuItem> menu = new ArrayList<>();
 
-    public Restaurant(int restaurantId, String name, String location) {
+    public Restaurant(String name, String location) {
         this.restaurantId = ++nextRestaurantId;
         this.name = name;
         this.location = location;
