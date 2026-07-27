@@ -49,8 +49,53 @@ public class zomato {
             System.out.println("Please select a restaurant first..");
             return;
         }
-        for (MenuItem item : restaurant.getItems()) {
-
+        for (MenuItem item : restaurant.getMenu()) {
+            if (item.getCode().equals(itemCode)) {
+                user.getCart().addItems(item);
+                break;
+            }
         }
+    }
+
+    public Order checkoutNow(User user, String orderType, PaymentStrategy paymentStrategy) {
+        return checkout(user, orderType, paymentStrategy, new InstantOrderFactory());
+    }
+
+    public Order checkoutScheduled(User user, String orderType, PaymentStrategy paymentStrategy, String scheduledTime) {
+        return checkout(user, orderType, paymentStrategy, new ScheduledOrderFactory(scheduledTime));
+    }
+
+    public Order checkout(User user, String orderType, PaymentStrategy paymentStrategy, OrderFactory orderFactory) {
+        if (user.getCart().isEmpty())
+            return null;
+
+        Cart useCart = user.getCart();
+        Restaurant orderedRestaurant = useCart.getRestaurant();
+        List<MenuItem> itemsOrdered = useCart.getItems();
+        double totalCost = useCart.getTotal();
+
+        Order order = orderFactory.createOrder(user, useCart, orderedRestaurant, itemsOrdered, paymentStrategy,
+                totalCost, orderType);
+        OrderManager.getInstance().addOrder(order);
+        return order;
+    }
+
+    public void payForOrder(User user, Order order) {
+        boolean isPaymentSuccess = order.processPayment();
+
+        if (isPaymentSuccess) {
+            NotificationService.notify(order);
+            user.getCart().clear();
+        }
+    }
+
+    public void printUserCart(User user) {
+        System.out.println("Items in cart:");
+        System.out.println("------------------------------------");
+        for (MenuItem item : user.getCart().getItems()) {
+            System.out.println(item.getCode() + " : " + item.getName() + " : Rs. " + item.getPrice());
+        }
+        System.out.println("------------------------------------");
+        System.out.println("Grand total : Rs." + user.getCart().getTotal());
     }
 }

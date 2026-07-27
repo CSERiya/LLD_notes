@@ -39,7 +39,7 @@ public class Restaurant {
         menu.add(item);
     }
 
-    public List<MenuItem> getItems() {
+    public List<MenuItem> getMenu() {
         return menu;
     }
 }
