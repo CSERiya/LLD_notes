@@ -1,55 +1,51 @@
 package patterns.Observerdesign;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
-interface ISubscriber {
+interface Subscriber {
     void update();
 }
 
-// Observable interface: a YouTube channel interface
-interface IChannel {
-    void subscribe(ISubscriber subscriber);
+interface Channel {
+    void subscribe(Subscriber subscriber);
 
-    void unsubscribe(ISubscriber subscriber);
+    void unsubscribe(Subscriber subscriber);
 
-    void notifySubscribers();
+    void notifySubs();
 }
 
-// Concrete Subject: a YouTube channel that observers can subscribe to
-class Channel implements IChannel {
-    private List<ISubscriber> subscribers;
-    private String name;
-    private String latestVideo;
+class YouTube implements Channel {
+    private String name, latestVideo;
+    private List<Subscriber> subscribers;
 
-    public Channel(String name) {
+    public YouTube(String name) {
         this.name = name;
         this.subscribers = new ArrayList<>();
     }
 
     @Override
-    public void subscribe(ISubscriber subscriber) {
-        if (!subscribers.contains(subscriber)) {
-            subscribers.add(subscriber);
-        }
+    public void subscribe(Subscriber subscriber) {
+        System.out.println("Channel subscribed!");
+        subscribers.add(subscriber);
     }
 
     @Override
-    public void unsubscribe(ISubscriber subscriber) {
+    public void unsubscribe(Subscriber subscriber) {
+        System.out.println("Channel Unsubscribed!");
         subscribers.remove(subscriber);
     }
 
     @Override
-    public void notifySubscribers() {
-        for (ISubscriber sub : subscribers) {
-            sub.update();
+    public void notifySubs() {
+        for (Subscriber subs : subscribers) {
+            subs.update();
         }
     }
 
     public void uploadVideo(String title) {
         latestVideo = title;
         System.out.println("\n[" + name + " uploaded \"" + title + "\"]");
-        notifySubscribers();
+        notifySubs();
     }
 
     public String getVideoData() {
@@ -57,12 +53,11 @@ class Channel implements IChannel {
     }
 }
 
-// Concrete Observer: represents a subscriber to the channel
-class Subscriber implements ISubscriber {
+class Subs implements Subscriber {
     private String name;
-    private Channel channel;
+    private YouTube channel;
 
-    public Subscriber(String name, Channel channel) {
+    public Subs(String name, YouTube channel) {
         this.name = name;
         this.channel = channel;
     }
@@ -75,18 +70,17 @@ class Subscriber implements ISubscriber {
 
 public class ObserverDesignPattern {
     public static void main(String[] args) {
-        Channel channel = new Channel("CoderArmy");
+        YouTube channel = new YouTube("SimplifyWithRiya");
 
-        Subscriber subs1 = new Subscriber("Varun", channel);
-        Subscriber subs2 = new Subscriber("Tarun", channel);
+        Subs s1 = new Subs("Riya", channel);
+        Subs s2 = new Subs("Priya", channel);
 
-        channel.subscribe(subs1);
-        channel.subscribe(subs2);
+        channel.subscribe(s1);
+        channel.subscribe(s2);
 
-        channel.uploadVideo("Observer Pattern Tutorial");
+        channel.uploadVideo("Recursion Tutorial");
 
-        channel.unsubscribe(subs1);
-
-        channel.uploadVideo("Decorator Pattern Tutorial");
+        channel.unsubscribe(s2);
+        channel.uploadVideo("Observer Pattern");
     }
 }
