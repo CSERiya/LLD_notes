@@ -5,22 +5,23 @@ interface Character {
 }
 
 class Mario implements Character {
+    @Override
     public String getAbilities() {
         return "Mario";
     }
 }
 
-abstract class CharacterDecorator implements Character {
+abstract class Decorator implements Character {
     protected Character character;
 
-    public CharacterDecorator(Character c) {
-        this.character = c;
+    public Decorator(Character ch) {
+        this.character = ch;
     }
 }
 
-class HeightUp extends CharacterDecorator {
-    public HeightUp(Character c) {
-        super(c);
+class HeightUpDecorator extends Decorator {
+    public HeightUpDecorator(Character ch) {
+        super(ch);
     }
 
     public String getAbilities() {
@@ -28,23 +29,23 @@ class HeightUp extends CharacterDecorator {
     }
 }
 
-class GunPowerUp extends CharacterDecorator {
-    public GunPowerUp(Character c) {
-        super(c);
+class GunPowerDecortaor extends Decorator {
+    public GunPowerDecortaor(Character ch) {
+        super(ch);
     }
 
     public String getAbilities() {
-        return character.getAbilities() + " with Gun";
+        return character.getAbilities() + " With Gun";
     }
 }
 
-class StarPowerUp extends CharacterDecorator {
-    public StarPowerUp(Character c) {
-        super(c);
+class StarPowerDecorator extends Decorator {
+    public StarPowerDecorator(Character ch) {
+        super(ch);
     }
 
     public String getAbilities() {
-        return character.getAbilities() + " with Star Power (Limited Time)";
+        return character.getAbilities() + " With Star Power";
     }
 }
 
@@ -53,13 +54,13 @@ public class DecoratorDesignPattern {
         Character mario = new Mario();
         System.out.println("Basic Character: " + mario.getAbilities());
 
-        mario = new HeightUp(mario);
+        mario = new HeightUpDecorator(mario);
         System.out.println("After HeightUp: " + mario.getAbilities());
 
-        mario = new GunPowerUp(mario);
-        System.out.println("After GunPowerUp: " + mario.getAbilities());
+        mario = new GunPowerDecortaor(mario);
+        System.out.println("After GunPower: " + mario.getAbilities());
 
-        mario = new StarPowerUp(mario);
-        System.out.println("After StarPowerUp: " + mario.getAbilities());
+        mario = new StarPowerDecorator(mario);
+        System.out.println("After StarPower: " + mario.getAbilities());
     }
 }
