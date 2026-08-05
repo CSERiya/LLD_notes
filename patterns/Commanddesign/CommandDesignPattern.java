@@ -100,5 +100,18 @@ public class CommandDesignPattern {
 
         Remote remote = new Remote();
 
+        remote.setCommand(0, new LightCommand(bathroomLight));
+        remote.setCommand(1, new FanCommand(tableFan));
+
+        System.out.print("--- Toggling Light Button 0 ---");
+        remote.pressButton(0); // on
+        remote.pressButton(0); // off
+
+        System.out.print("--- Toggling Fan Button 1 ---");
+        remote.pressButton(1); // on
+        remote.pressButton(1); // off
+
+        System.out.print("--- Pressing Unassigned Button 2 ---");
+        remote.pressButton(2);
     }
 }
