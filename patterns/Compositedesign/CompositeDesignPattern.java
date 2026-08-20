@@ -1,9 +1,7 @@
 package patterns.Compositedesign;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
-// Base interface for files and folders
 interface FileSystemItem {
     void ls(int indent);
 
@@ -18,14 +16,13 @@ interface FileSystemItem {
     boolean isFolder();
 }
 
-// Leaf: File
 class File implements FileSystemItem {
     private String name;
     private int size;
 
-    public File(String n, int s) {
-        name = n;
-        size = s;
+    public File(String name, int size) {
+        this.name = name;
+        this.size = size;
     }
 
     @Override
@@ -65,9 +62,9 @@ class Folder implements FileSystemItem {
     private String name;
     private List<FileSystemItem> children;
 
-    public Folder(String n) {
-        name = n;
-        children = new ArrayList<>();
+    public Folder(String name) {
+        this.name = name;
+        this.children = new ArrayList<>();
     }
 
     public void add(FileSystemItem item) {
@@ -111,7 +108,6 @@ class Folder implements FileSystemItem {
                 return child;
             }
         }
-        // not found or not a folder
         return null;
     }
 
@@ -128,14 +124,13 @@ class Folder implements FileSystemItem {
 
 public class CompositeDesignPattern {
     public static void main(String[] args) {
-        // Build file system
         Folder root = new Folder("root");
-        root.add(new File("file1.txt", 1));
-        root.add(new File("file2.txt", 1));
+        root.add(new File("File1.txt", 1)); // 1kb
+        root.add(new File("File2.txt", 1));
 
         Folder docs = new Folder("docs");
         docs.add(new File("resume.pdf", 1));
-        docs.add(new File("notes.txt", 1));
+        docs.add(new File("notes.txt", 2));
         root.add(docs);
 
         Folder images = new Folder("images");
