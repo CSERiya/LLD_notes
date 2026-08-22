@@ -27,7 +27,7 @@ class Coupon {
 class CouponValidator {
 
     public boolean validateCode(String code) {
-        return code != null && !code.isEmpty();
+        return code != null && !code.trim().isEmpty();
     }
 
     public boolean validateDiscount(double discountPercent) {
@@ -39,8 +39,8 @@ class CouponValidator {
     }
 
     public boolean isValid(Coupon coupon) {
-        if (coupon != null)
-            return true;
+        if (coupon == null)
+            return false;
 
         return validateCode(coupon.getCode()) && validateDiscount(coupon.getDiscountPercent())
                 && validateMinimumAmount(coupon.getMinimumAmount());
@@ -60,6 +60,7 @@ class PricingService {
             return cartAmount;
 
         boolean isValid = validator.isValid(coupon);
+
         if (!isValid)
             return cartAmount;
 
