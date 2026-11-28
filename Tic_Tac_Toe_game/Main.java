@@ -242,7 +242,87 @@ class Game {
 
 public class Main {
 
+    public static void printBoard(Board board) {
+        int n = board.getSize();
+
+        System.out.println();
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                Symbol symbol = board.getCellSymbol(i, j);
+
+                if (symbol == Symbol.EMPTY) {
+                    System.out.print(" - ");
+                } else {
+                    System.out.print(" " + symbol + " ");
+                }
+
+                if (j < n - 1) {
+                    System.out.print("|");
+                }
+            }
+            System.out.println();
+
+            if (i < n - 1) {
+                for (int j = 0; j < n; j++) {
+                    System.out.println("----");
+                }
+                System.out.println();
+            }
+        }
+        System.out.println();
+    }
     public static void main(String[] args){
-        
+        Scanner sc = new Scanner(System.in);
+
+        // Create players
+        Players p1 = new Players(0, Symbol.X);
+        Players p2 = new Players(1, Symbol.O);
+
+        // Initialize board size
+        System.out.print("Enter board size: ");
+        int size = sc.nextInt();
+
+        // Initialize game
+        GameController controller = new CheckWinner();
+
+        Game game = new Game(p1, p2, size, controller);
+
+        System.out.println("\nTIC TAC TOE GAME STARTED!");
+        printBoard(game.getBoard());
+
+        // Start game Loop
+        while (game.gameStatus() == GameStatus.IN_PROGRESS) {
+            Players currPlayer = game.getCurrPlayers();
+
+            System.out.println("Player " + currPlayer.getPlayerId() + " (" + currPlayer.getSymbol() + ")");
+
+            System.out.print("Enter row and column: ");
+
+            int row = sc.nextInt();
+            int col = sc.nextInt();
+
+            // Make move
+            Boolean validMove = game.makeMove(row, col);
+
+            if (!validMove) {
+                System.out.println("Invalid move! Try again.");
+                continue;
+            }
+
+            // Display updtaed board
+            printBoard(game.getBoard());
+        }
+
+        // Display final result
+        if (game.gameStatus() == GameStatus.WON) {
+            Players winner = game.getWinner();
+
+            System.out.println("Player " + winner.getPlayerId() + " (" + winner.getSymbol() + ") WON!");
+        } else if (game.gameStatus() == GameStatus.DRAW) {
+            System.out.println("GAME DRAW!");
+        }
+
+        sc.close();
     }
 }
